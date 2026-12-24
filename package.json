@@ -1,0 +1,7 @@
+{
+  "name": "cache-break",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "bin": "bin/cache-break.js",  "scripts": { "test": "node --test" }
+}

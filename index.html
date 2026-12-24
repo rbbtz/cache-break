@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cache Break</title>
+<meta name="description" content="Finds what keeps breaking an AI prompt cache, and replays the bill without it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23a8502c' d='M0 4h14l3 8H0z'/%3E%3Cpath fill='%236f7d2e' d='M0 14h18l-3 8H0z'/%3E%3Cpath fill='%23315f86' d='M20 8h12v8H23zM21 18h11v8H18z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&family=Sometype+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header>
+  <p class="name">Cache Break</p>
+  <h1 id="headline"></h1>
+  <p id="sub"></p>
+</header>
+<nav id="apps" aria-label="Apps in this log"></nav>
+<section class="cut" aria-label="Calls, one layer each">
+  <div class="say"><p id="legend"></p><button type="button" id="mend" aria-pressed="false">Show it repaired</button></div>
+  <div id="strata"></div>
+</section>
+<main>
+  <section>
+    <h2 id="whyhead"></h2>
+    <div id="why"></div>
+  </section>
+  <section>
+    <h2>What to fix, in order</h2>
+    <div>
+      <ol id="steps"></ol>
+      <p class="month"><label for="calls">Calls a month</label> <input id="calls" type="number" min="1" step="1000" value="100000" inputmode="numeric"></p>
+      <p id="money"></p>
+    </div>
+  </section>
+  <section>
+    <h2>Check your own log</h2>
+    <div>
+      <p>Choose a file with one API request on each line, or paste two or more requests. It reads the request bodies that the Anthropic and OpenAI APIs take. Nothing leaves your browser.</p>
+      <p class="acts"><input type="file" id="file" accept=".jsonl,.json,.ndjson,.txt" aria-label="Request log"></p>
+      <label for="paste">Or paste requests</label><textarea id="paste" rows="5" spellcheck="false"></textarea>
+      <div class="acts"><button type="button" id="go">Check these</button><button type="button" class="plain" id="reset" hidden>Go back to the sample</button></div>
+      <p id="error" role="alert"></p>
+      <div class="price" id="price" hidden><p>This model is not in the price list. Add its prices to see the cost.</p><label>Input, $ per million tokens<input id="base" type="number" step="0.01" min="0"></label><label>Input read from cache<input id="readp" type="number" step="0.01" min="0"></label></div>
+    </div>
+  </section>
+  <section>
+    <h2>Stop it coming back</h2>
+    <div><p>Run the same check on a recorded log before each release. It fails the build when an app drops below the share you set.</p><pre>node bin/cache-break.js calls.jsonl --fail-under 60</pre></div>
+  </section>
+  <footer>
+    <p>The log is invented. Prices and cache rules come from <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Anthropic's prompt caching page</a>, read December 24, 2026. Costs cover input only, before any discount. Token counts are estimates unless your log includes usage. Other providers save prompts under different rules, so for them trust the cause more than the dollar figure.</p>
+    <p>An independent portfolio project by <a href="https://github.com/rbbtz">Rob Betz</a>.</p>
+  </footer>
+</main>
+<script src="data/sample.js"></script>
+<script src="src/cache.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
