@@ -53,6 +53,8 @@ This exits with an error when any app reads less than 60 percent of its prompt f
 
 Each call is a layer of rock laid on the last. Where the text matched, the layer is pale. Where it broke, there is a fault line, and everything to the right of it is solid color, which is what you paid for again.
 
+The colors come from one set in _A Dictionary of Color Combinations_, which Sanzo Wada began in the 1930s. Every project of mine uses the same set.
+
 ## Limits
 
 - Prices and rules come from [Anthropic's prompt caching page](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), read December 24, 2026. For other providers, trust the cause more than the dollar figure.
